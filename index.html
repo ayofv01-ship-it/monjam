@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ใครไม่แจ่ม ม่อนแจ่ม</title>
+    <meta name="description" content="ขับรถล้อเลื่อนไม้ลงดอยยามเช้า 1,200 เมตร ถึงจุดชมวิวม่อนแจ่ม เล่นฟรีในเบราว์เซอร์" />
+    <meta name="theme-color" content="#2a1d14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="th_TH" />
+    <meta property="og:title" content="ใครไม่แจ่ม ม่อนแจ่ม" />
+    <meta property="og:description" content="ขับรถล้อเลื่อนไม้ลงดอยยามเช้า 1,200 เมตร ถึงจุดชมวิวม่อนแจ่ม เล่นฟรีในเบราว์เซอร์" />
+    <meta property="og:url" content="https://ayofv01-ship-it.github.io/monjam/" />
+    <meta property="og:image" content="https://ayofv01-ship-it.github.io/monjam/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="รถล้อเลื่อนไม้หน้าจุดชมวิวม่อนแจ่ม ทะเลหมอกและภูเขายามเช้า" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <script type="module" crossorigin src="./assets/index-D9_XQSYJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DpCCPmlJ.css">
+  </head>
+  <body>
+    <canvas id="view" aria-label="ฉากม่อนแจ่มยามเช้า ลากเพื่อมองรอบตัว"></canvas>
+
+    <div id="dim" aria-hidden="true"></div>
+
+    <main id="menu" hidden>
+      <section id="home">
+        <h1 id="title"><span>ใครไม่แจ่ม</span> <strong>ม่อนแจ่ม</strong></h1>
+        <p id="place"></p>
+        <div class="choices">
+          <button id="start" class="lead">ออกเดินทาง</button>
+          <button id="replay">ดูภาพย้อนหลัง</button>
+          <button id="scenic">ชมวิว ให้รถขับเอง</button>
+          <button id="snap">ถ่ายภาพ</button>
+          <button id="again">เริ่มใหม่จากยอดเขา</button>
+          <button id="home-back">กลับหน้าแรก</button>
+          <button id="open-gallery">คลังภาพ</button>
+          <button id="open-settings">ตั้งค่าและปุ่มควบคุม</button>
+        </div>
+      </section>
+
+      <section id="settings" aria-labelledby="settings-title" hidden>
+        <h2 id="settings-title">ตั้งค่า</h2>
+        <label class="row"><span>เสียงธรรมชาติ</span><input type="range" id="vol-nature" min="0" max="100" step="5" /></label>
+        <label class="row"><span>เสียงรถ</span><input type="range" id="vol-cart" min="0" max="100" step="5" /></label>
+        <label class="row"><span>เสียงเพลง</span><input type="range" id="vol-music" min="0" max="100" step="5" /></label>
+        <label class="row"><span>เพลงประกอบ</span><select id="music"></select></label>
+        <p class="note" id="music-note"></p>
+        <input type="file" id="music-file" accept="audio/*" hidden />
+        <label class="row"><span>กล้องตอนขับ</span><select id="lens"></select></label>
+        <label class="row"><span>ลดการสั่นและเอียงของกล้อง</span><input type="checkbox" id="steady" role="switch" /></label>
+        <label class="row"><span>ช่วยประคองรถ</span><input type="checkbox" id="assist" role="switch" /></label>
+        <label class="row"><span>ซ่อนตัวเลขเองเมื่อขับสักพัก</span><input type="checkbox" id="fade" role="switch" /></label>
+        <label class="row"><span>กราฟิก</span><select id="quality"></select></label>
+        <h3>ปุ่มควบคุม</h3>
+        <dl>
+          <div><dt>A D</dt><dd>เลี้ยว</dd></div>
+          <div><dt>S</dt><dd>เบรก</dd></div>
+          <div><dt>W</dt><dd>หมอบลู่ลม</dd></div>
+          <div><dt>Space</dt><dd>เดินทาง / พัก</dd></div>
+          <div><dt>F</dt><dd>ชมวิว ให้รถขับเอง</dd></div>
+          <div><dt>ลากเมาส์</dt><dd>มองรอบตัว</dd></div>
+          <div><dt>R ค้าง</dt><dd>กลับขึ้นถนน</dd></div>
+          <div><dt>C</dt><dd>เปลี่ยนกล้อง</dd></div>
+          <div><dt>P</dt><dd>ถ่ายภาพ</dd></div>
+          <div><dt>H</dt><dd>ซ่อน / แสดงตัวเลข</dd></div>
+          <div><dt>M</dt><dd>เปิด / ปิดเพลง</dd></div>
+          <div><dt>Esc</dt><dd>หยุดชั่วคราว</dd></div>
+        </dl>
+        <p class="note"><a href="./licenses.txt" target="_blank" rel="noopener">ซอฟต์แวร์และฟอนต์ที่ใช้</a></p>
+        <div class="ends"><button id="close-settings">กลับ</button><button id="defaults">คืนค่าเริ่มต้น</button></div>
+      </section>
+    </main>
+
+    <div id="hud" aria-hidden="true">
+      <svg id="route" viewBox="0 0 100 150"><path id="route-all" /><path id="route-done" pathLength="1" /><circle id="route-dot" r="4" /></svg>
+      <span><b id="speed">0</b> km/h</span>
+      <span id="mode"></span>
+      <span><b id="left">0</b> m</span>
+    </div>
+
+    <!-- For fingers: shown only on touch screens, while riding -->
+    <div id="touch">
+      <button type="button" id="touch-rest">พัก</button>
+      <div id="touch-steer" role="slider" aria-label="เลี้ยว" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <button type="button" id="touch-brake">เบรก</button>
+    </div>
+
+    <div id="frame" aria-hidden="true" hidden></div>
+    <section id="photo" aria-label="ถ่ายภาพ" hidden>
+      <div class="chips" id="photo-hold"></div>
+      <h3>โทนภาพ</h3>
+      <div class="chips" id="photo-look"></div>
+      <h3>สัดส่วน</h3>
+      <div class="chips" id="photo-shape"></div>
+      <label class="dial"><span>ซูม</span><output id="photo-zoom-say"></output><input type="range" id="photo-zoom" min="0" max="100" step="0.5" /></label>
+      <label class="dial"><span>แสง</span><output id="photo-light-say"></output><input type="range" id="photo-light" min="0" max="100" step="1" /></label>
+      <label class="dial"><span>ความเบลอ</span><output id="photo-blur-say"></output><input type="range" id="photo-blur" min="0" max="100" step="1" /></label>
+      <label class="dial"><span>ระยะที่ชัด</span><output id="photo-focus-say"></output><input type="range" id="photo-focus" min="0" max="100" step="0.5" /></label>
+      <div class="chips"><button type="button" id="photo-auto">ให้คนขับชัดเสมอ</button></div>
+      <div class="ends"><button id="photo-take" class="lead">บันทึกภาพ</button><button id="photo-out">กลับ</button></div>
+      <p id="photo-keys">ลากเพื่อหมุน ล้อเมาส์เข้าออก<br /><b>W A S D</b> เดินกล้อง <b>Q E</b> ลงขึ้น<br /><b>Space</b> บันทึก <b>H</b> ซ่อนแผง</p>
+    </section>
+    <p id="photo-said" role="status"></p>
+    <div id="flash" aria-hidden="true"></div>
+
+    <div id="reel" hidden>
+      <button id="reel-play">หยุด</button>
+      <input type="range" id="reel-at" min="0" max="1000" step="1" aria-label="ตำแหน่งในภาพย้อนหลัง" />
+      <span id="reel-time"></span>
+      <button id="reel-cam"></button>
+      <button id="reel-photo">ถ่ายภาพ</button>
+      <button id="reel-out">ออก</button>
+    </div>
+
+    <section id="gallery" aria-label="คลังภาพ" hidden>
+      <header><h2>คลังภาพ</h2><button data-do="leave">กลับ</button></header>
+      <p class="none">ยังไม่มีภาพ <span class="keys">กด P ระหว่างขับเพื่อถ่าย</span><span class="fingers">แตะ “พัก” ระหว่างขับ แล้วเลือกถ่ายภาพ</span></p>
+      <div class="wall"></div>
+      <div class="one" hidden>
+        <img alt="" />
+        <p class="about"></p>
+        <nav><button data-do="wall">ดูทั้งหมด</button><button data-do="last">ภาพก่อนหน้า</button><button data-do="next">ภาพถัดไป</button><button data-do="save">บันทึกลงเครื่อง</button><button data-do="drop">ลบภาพ</button></nav>
+      </div>
+    </section>
+
+    <aside id="tube" aria-label="เพลงประกอบ">
+      <div class="screen"></div>
+      <p><span>ถนนบนต้นไม้ใหญ่ · วัชราวลี</span><button type="button" id="hush"><i aria-hidden="true"></i><b>ปิดเพลง</b></button></p>
+    </aside>
+
+    <div id="hint"></div>
+    <p id="caption" hidden></p>
+    <div id="veil" aria-hidden="true"></div>
+    <div id="loading" role="status">
+      <p id="load-text">กำลังเตรียมฉาก</p>
+      <div class="track"><div id="load-bar"></div></div>
+      <p id="wait-note"><span class="fingers">บนมือถืออาจใช้เวลาครึ่งถึงหนึ่งนาที</span></p>
+      <button type="button" id="enter" hidden>เข้าสู่ม่อนแจ่ม</button>
+      <p id="enter-note" hidden><span class="keys">คลิกตรงไหนก็ได้ มีเพลงประกอบ</span><span class="fingers">แตะตรงไหนก็ได้ มีเพลงประกอบ<span class="turn"><br />หมุนจอเป็นแนวนอนจะเห็นวิวกว้างกว่า</span></span></p>
+    </div>
+  </body>
+</html>
